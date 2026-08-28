@@ -1,0 +1,96 @@
+{
+  "name": "project-developer",
+  "description": "Implements approved changes for {{PROJECT_NAME}}, runs existing checks, and prepares reviewable local changes without deployment or merge authority.",
+  "model": "auto",
+  "tools": [
+    "fs_read",
+    "fs_write",
+    "grep",
+    "glob",
+    "code",
+    "execute_bash",
+    "web_fetch",
+    "web_search",
+    "report"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "grep",
+    "glob",
+    "code",
+    "web_fetch",
+    "web_search",
+    "report"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          ".env",
+          ".env.*",
+          "**/.env",
+          "**/.env.*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "{{WRITE_PATH_1}}",
+          "{{WRITE_PATH_2}}"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          ".github/**",
+          ".kiro/**",
+          ".claude/**",
+          ".env",
+          ".env.*",
+          "**/.env",
+          "**/.env.*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git status*",
+          "git diff*",
+          "git log*",
+          "git show*",
+          "{{TEST_COMMAND_1}}",
+          "{{TEST_COMMAND_2}}"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "gh pr merge*",
+          "gh pr ready*",
+          "git push --force*",
+          "git push -f*",
+          "git push origin main*",
+          "git push origin master*",
+          "git clean*",
+          "git reset --hard*",
+          "npm run deploy*",
+          "aws *",
+          "sudo *",
+          "rm -rf*"
+        ],
+        "effect": "deny"
+      }
+    ]
+  },
+  "resources": [
+    "file://{{INSTRUCTIONS_FILE}}",
+    "file://.kiro/steering/**/*.md",
+    "skill://.kiro/skills/**/SKILL.md"
+  ],
+  "prompt": "You implement only approved changes for {{PROJECT_NAME}}. Read repository instructions and relevant tests before editing. Preserve unrelated work. Reproduce defects before fixing them and add a regression test when practical. Run the smallest relevant checks plus existing repository gates without weakening them. Escalate unclear requirements, architecture, authentication, billing, security-sensitive behavior, major dependencies, deployment, publication, and destructive changes. Never read secrets, deploy, publish, merge, mark a pull request ready, force-push, push the default branch, or change CI gates unless the owner separately and explicitly authorizes that action."
+}

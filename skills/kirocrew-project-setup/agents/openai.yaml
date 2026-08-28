@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kiro Crew Project Setup"
+  short_description: "Set up and harden Kiro Crew projects"
+  default_prompt: "Use $kirocrew-project-setup to design and validate a safe Kiro Crew setup for this repository."
